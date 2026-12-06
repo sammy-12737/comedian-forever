@@ -1,0 +1,242 @@
+import { useEffect, useRef, useState } from 'react';
+import AboutPage from '@/AboutPage';
+import { assetPath } from '@/assetPath';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  CalendarDays,
+  Facebook,
+  Instagram,
+  Menu,
+  Mic2,
+  Sparkles,
+  X,
+  Youtube,
+} from 'lucide-react';
+
+const socialLinks = [
+  { label: 'Instagram', handle: '@forevercfr', href: 'https://www.instagram.com/forevercfr', icon: Instagram },
+  { label: 'Facebook', handle: 'Comedian Forever', href: 'https://www.facebook.com/forevercfr', icon: Facebook },
+  { label: 'YouTube', handle: 'Comedian Forever', href: 'https://www.youtube.com/results?search_query=Comedian+Forever', icon: Youtube },
+];
+
+function HomePage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const tourRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -7% 0px' },
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const updateScrollMotion = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const hero = heroRef.current;
+        const tour = tourRef.current;
+
+        if (hero) {
+          const heroProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(hero.offsetHeight, 1)));
+          hero.style.setProperty('--hero-scale', (1 + heroProgress * 0.06).toFixed(3));
+          hero.style.setProperty('--hero-y', `${(heroProgress * 24).toFixed(1)}px`);
+        }
+
+        if (tour) {
+          const tourProgress = Math.min(
+            1,
+            Math.max(0, (window.innerHeight - tour.getBoundingClientRect().top) / (window.innerHeight + tour.offsetHeight)),
+          );
+          tour.style.setProperty('--tour-scale', (1.08 - tourProgress * 0.08).toFixed(3));
+          tour.style.setProperty('--tour-y', `${((0.5 - tourProgress) * 36).toFixed(1)}px`);
+        }
+      });
+    };
+
+    updateScrollMotion();
+    window.addEventListener('scroll', updateScrollMotion, { passive: true });
+    window.addEventListener('resize', updateScrollMotion);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateScrollMotion);
+      window.removeEventListener('resize', updateScrollMotion);
+    };
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <div className="site-shell">
+      <header className="site-header">
+        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Forever home">
+          <span className="wordmark-symbol">F</span>
+          <span className="wordmark-name">FOREVER</span>
+        </a>
+
+        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="/about">About</a>
+          <a href="#shows" onClick={closeMenu}>Shows</a>
+          <a href="#moments" onClick={closeMenu}>Moments</a>
+          <a href="#connect" onClick={closeMenu}>Connect</a>
+        </nav>
+
+        <a className="header-cta" href="#shows">
+          <span>Upcoming shows</span>
+          <ArrowUpRight size={16} strokeWidth={1.8} />
+        </a>
+
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </header>
+
+      <main>
+        <section className="hero-section" id="home" ref={heroRef}>
+          <div className="hero-photo" role="img" aria-label="Forever performing on stage" style={{ backgroundImage: `url("${assetPath('IMG_0331.jpeg')}")` }} />
+          <div className="hero-wash" />
+          <div className="hero-content page-width">
+            <div className="hero-kicker reveal-item" data-reveal="fade"><span className="kicker-line" /> Stand-up comedian · host · storyteller</div>
+            <h1 className="reveal-item reveal-delay-1" data-reveal="up">Comedy<br /><span>with no</span><br /><em>filter.</em></h1>
+            <div className="hero-bottomline reveal-item reveal-delay-2" data-reveal="up">
+              <p>Forever is bringing an unforgettable live experience to the stage. Pull up, laugh loud, and leave lighter.</p>
+              <a className="round-link" href="#shows" aria-label="Discover upcoming shows">
+                <ArrowDownRight size={24} strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+          <div className="hero-side-note">The social experiment world tour <span>— 2026 / 2027</span></div>
+          <div className="hero-number">01</div>
+        </section>
+
+        <section className="statement-section page-width" id="shows">
+          <div className="section-label reveal-item" data-reveal="fade"><span>01</span> The live experience</div>
+          <div className="statement-grid">
+            <div>
+              <p className="display-statement reveal-item reveal-delay-1" data-reveal="up">The room changes<br />when <em>Forever</em><br />takes the mic.</p>
+            </div>
+            <div className="statement-copy reveal-item reveal-delay-2" data-reveal="up">
+              <p className="eyebrow">Up Coming Shows</p>
+              <h2>Catch FOREVER<br /><span>Live!</span></h2>
+              <p>Get ready for unforgettable comedy experiences, exciting performances and memorable moments. <strong>FOREVER</strong> is getting ready to hit the stage near you!</p>
+              <div className="coming-soon-card">
+                <div className="coming-soon-icon"><CalendarDays size={21} strokeWidth={1.5} /></div>
+                <div>
+                  <p className="card-title">Dates dropping soon</p>
+                  <p className="card-text">Be the first to hear when the next show is announced.</p>
+                </div>
+                <a href="https://www.instagram.com/forevercfr" target="_blank" rel="noreferrer" aria-label="Follow Forever on Instagram">
+                  <ArrowUpRight size={18} strokeWidth={1.7} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="tour-feature" ref={tourRef}>
+          <div className="tour-photo" role="img" aria-label="Forever performing against a red stage backdrop" style={{ backgroundImage: `url("${assetPath('IMG_0330.jpeg')}")` }} />
+          <div className="tour-overlay" />
+          <div className="tour-content page-width">
+            <div className="tour-topline reveal-item" data-reveal="fade"><span>02</span><span>The Social Experiment World Tour</span></div>
+            <div className="tour-copy reveal-item reveal-delay-1" data-reveal="up">
+              <p className="eyebrow light">No city. No date. Just anticipation.</p>
+              <h2>Something<br /><em>funny</em> is<br />coming.</h2>
+              <a className="text-link light-link" href="#connect">Stay close <ArrowUpRight size={18} strokeWidth={1.8} /></a>
+            </div>
+            <div className="tour-stamp reveal-item reveal-delay-2" data-reveal="fade"><Mic2 size={15} /> LIVE COMEDY / LIVE ENERGY</div>
+          </div>
+        </section>
+
+        <section className="moments-section page-width" id="moments">
+          <div className="section-heading-row reveal-item" data-reveal="up">
+            <div className="section-label"><span>03</span> A few moments</div>
+            <p>From the stage to the crowd,<br />the energy says it all.</p>
+          </div>
+          <div className="gallery-grid">
+            <figure className="gallery-card gallery-card-large reveal-item reveal-delay-1" data-reveal="up">
+              <img src={assetPath('IMG_0332.jpeg')} alt="A full audience enjoying a live comedy show" />
+              <figcaption><span>01</span> The room is always part of the show.</figcaption>
+            </figure>
+            <figure className="gallery-card gallery-card-small reveal-item reveal-delay-2" data-reveal="up">
+              <img src={assetPath('IMG_0333.jpeg')} alt="A joyful audience reacting during a performance" />
+              <figcaption><span>02</span> Good energy travels.</figcaption>
+            </figure>
+          </div>
+          <div className="quote-row reveal-item" data-reveal="fade">
+            <Sparkles size={22} strokeWidth={1.5} />
+            <p>“I am a comedian and I am very funny.”</p>
+            <span>— FOREVER</span>
+          </div>
+        </section>
+
+        <section className="connect-section" id="connect">
+          <div className="connect-inner page-width">
+            <div className="connect-heading reveal-item" data-reveal="up">
+              <p className="eyebrow">Keep in touch</p>
+              <h2>Follow the<br /><em>funny.</em></h2>
+            </div>
+            <div className="connect-copy reveal-item reveal-delay-1" data-reveal="up">
+              <p>Show announcements, behind-the-scenes moments, and a little trouble in between. Find Forever where the laughter lives.</p>
+              <div className="social-list">
+                {socialLinks.map(({ label, handle, href, icon: Icon }) => (
+                  <a className="social-row" href={href} key={label} target="_blank" rel="noreferrer">
+                    <span className="social-icon"><Icon size={18} strokeWidth={1.6} /></span>
+                    <span><strong>{label}</strong><small>{handle}</small></span>
+                    <ArrowUpRight className="social-arrow" size={17} strokeWidth={1.8} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-top page-width">
+          <div className="footer-mark">
+            <img src={assetPath('IMG_0045.png')} alt="Expertise Entertainments and Events" />
+          </div>
+          <div className="footer-side">
+            <p>Laugh now.<br />Remember forever.</p>
+            <a href="#home" className="back-to-top">Back to top <ArrowUpRight size={16} /></a>
+          </div>
+        </div>
+        <div className="footer-bottom page-width">
+          <span>© 2026 Comedian Forever</span>
+          <span>The social experiment world tour</span>
+          <span>Made for the laugh</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function App() {
+  const isAboutPage = window.location.pathname.replace(/\/+$/, '') === '/about';
+  return isAboutPage ? <AboutPage /> : <HomePage />;
+}
+
+export default App;
