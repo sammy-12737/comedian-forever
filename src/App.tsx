@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import AboutPage from '@/AboutPage';
+import NotifySignup from '@/NotifySignup';
 import { assetPath } from '@/assetPath';
 import {
   ArrowDownRight,
@@ -82,6 +83,11 @@ function HomePage() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleVideoPlaying = (event: React.SyntheticEvent<HTMLVideoElement>) => {
+    event.currentTarget.classList.add('is-playing');
+    event.currentTarget.closest('.tour-feature')?.classList.add('is-video-ready');
+  };
+
   return (
     <div className="site-shell">
       <header className="site-header">
@@ -157,6 +163,19 @@ function HomePage() {
         </section>
 
         <section className="tour-feature" ref={tourRef}>
+          <video
+            className="tour-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={assetPath('IMG_0330.jpeg')}
+            aria-hidden="true"
+            onPlaying={handleVideoPlaying}
+          >
+            <source src={assetPath('tour-teaser.mp4')} type="video/mp4" />
+          </video>
           <div className="tour-photo" role="img" aria-label="Forever performing against a red stage backdrop" style={{ backgroundImage: `url("${assetPath('IMG_0330.jpeg')}")` }} />
           <div className="tour-overlay" />
           <div className="tour-content page-width">
@@ -169,7 +188,7 @@ function HomePage() {
                 <span className="tour-year">2027</span>
                 <span className="tour-status"><strong>Coming next year</strong><small>Date to be announced</small></span>
               </div>
-              <a className="text-link light-link" href="#connect">Stay close <ArrowUpRight size={18} strokeWidth={1.8} /></a>
+              <NotifySignup />
             </div>
             <div className="tour-stamp reveal-item reveal-delay-2" data-reveal="fade"><Mic2 size={15} /> LIVE COMEDY / LIVE ENERGY</div>
           </div>
