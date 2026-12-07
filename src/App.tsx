@@ -24,6 +24,7 @@ const socialLinks = [
 const tourSlides = [
   { id: 'ypWP17ix-Ok', label: 'Forever Stereotype', title: 'Forever stand-up comedy teaser — Forever Stereotype' },
   { id: '9sKkWlzgyyM', label: 'Forever Funny with Forever', title: 'Forever stand-up comedy teaser — Forever Funny with Forever' },
+  { id: 'Ye2sZQfvlms', label: 'No Safe Space', title: 'Forever stand-up comedy teaser — No Safe Space' },
 ];
 
 function HomePage() {
@@ -140,7 +141,7 @@ function HomePage() {
               </a>
             </div>
           </div>
-          <div className="hero-side-note">The social experiment world tour <span>— 2027</span></div>
+          <div className="hero-side-note">2027 world tour <span>— 8 countries · 18 cities</span></div>
           <div className="hero-number">01</div>
         </section>
 
@@ -190,11 +191,15 @@ function HomePage() {
             <div className="tour-year-watermark" aria-hidden="true">2027</div>
             <div className="tour-topline reveal-item" data-reveal="fade"><span>02</span><span>Next up · 2027</span></div>
             <div className="tour-copy reveal-item reveal-delay-1" data-reveal="up">
-              <p className="eyebrow light">Get ready · coming next year</p>
+              <p className="eyebrow light">Forever is coming to your city</p>
               <h2><span>THE SOCIAL</span><em>EXPERIMENT</em><span>WORLD TOUR</span></h2>
               <div className="tour-announcement">
                 <span className="tour-year">2027</span>
                 <span className="tour-status"><strong>Coming next year</strong><small>Date to be announced</small></span>
+              </div>
+              <div className="tour-campaign-line">
+                <strong>FOREVER IS COMING TO YOUR CITY!</strong>
+                <span><b>08</b> countries <i /> <b>18</b> cities <i /> <b>01</b> man · <b>01</b> mic</span>
               </div>
               <NotifySignup />
             </div>
@@ -218,17 +223,29 @@ function HomePage() {
 
         <section className="moments-section page-width" id="moments">
           <div className="section-heading-row reveal-item" data-reveal="up">
-            <div className="section-label"><span>03</span> A few moments</div>
-            <p>From the stage to the crowd,<br />the energy says it all.</p>
+            <div className="section-label"><span>03</span> The Forever gallery</div>
+            <p>One man. One mic.<br /><em>Every room alive.</em></p>
           </div>
-          <div className="gallery-grid">
-            <figure className="gallery-card gallery-card-large reveal-item reveal-delay-1" data-reveal="up">
-              <img src={assetPath('IMG_0332.jpeg')} alt="A full audience enjoying a live comedy show" />
-              <figcaption><span>01</span> The room is always part of the show.</figcaption>
+          <div className="gallery-grid gallery-grid-new">
+            <figure className="gallery-card gallery-card-feature gallery-card-hero reveal-item reveal-delay-1" data-reveal="up">
+              <img src={assetPath('IMG_0366.jpeg')} alt="Forever holding a microphone in front of an audience's phone lights" />
+              <figcaption><span>01</span> The crowd becomes the light.</figcaption>
             </figure>
-            <figure className="gallery-card gallery-card-small reveal-item reveal-delay-2" data-reveal="up">
-              <img src={assetPath('IMG_0333.jpeg')} alt="A joyful audience reacting during a performance" />
-              <figcaption><span>02</span> Good energy travels.</figcaption>
+            <figure className="gallery-card gallery-card-feature gallery-card-tall reveal-item reveal-delay-2" data-reveal="up">
+              <img src={assetPath('IMG_0330 copy 2.jpeg')} alt="Forever performing in front of a No Safe Space stage backdrop" />
+              <figcaption><span>02</span> No safe space for a quiet room.</figcaption>
+            </figure>
+            <figure className="gallery-card gallery-card-feature gallery-card-wide reveal-item reveal-delay-1" data-reveal="up">
+              <img src={assetPath('IMG_0364.jpeg')} alt="Forever delivering a joke against a red stage backdrop" />
+              <figcaption><span>03</span> Every punchline lands bigger live.</figcaption>
+            </figure>
+            <figure className="gallery-card gallery-card-feature gallery-card-detail reveal-item reveal-delay-2" data-reveal="up">
+              <img src={assetPath('IMG_0363.jpeg')} alt="Forever standing on stage before a packed audience" />
+              <figcaption><span>04</span> Front row energy, worldwide.</figcaption>
+            </figure>
+            <figure className="gallery-card gallery-card-feature gallery-card-portrait reveal-item reveal-delay-3" data-reveal="up">
+              <img src={assetPath('IMG_0362.jpeg')} alt="A portrait of Forever in blue and white styling" />
+              <figcaption><span>05</span> Meet the man behind the mic.</figcaption>
             </figure>
           </div>
           <div className="quote-row reveal-item" data-reveal="fade">
