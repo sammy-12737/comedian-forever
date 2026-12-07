@@ -129,14 +129,23 @@ function HomePage() {
 
       <main>
         <section className="hero-section" id="home" ref={heroRef}>
-          <div className="hero-photo" role="img" aria-label="Forever performing on stage" style={{ backgroundImage: `url("${assetPath('IMG_0331.jpeg')}")` }} />
+          <div className="hero-photo" role="img" aria-label="Forever performing on stage" style={{ backgroundImage: `url("${assetPath('IMG_0367.png')}")` }} />
           <div className="hero-wash" />
           <div className="hero-content page-width">
             <div className="hero-kicker reveal-item" data-reveal="fade"><span className="kicker-line" /> Stand-up comedian · host · storyteller</div>
-            <h1 className="reveal-item reveal-delay-1" data-reveal="up">Comedy<br /><span>with no</span><br /><em>filter.</em></h1>
+            <div className="hero-tour-lockup reveal-item reveal-delay-1" data-reveal="up">
+              <p className="hero-tour-eyebrow">FOREVER IS COMING TO YOUR CITY!</p>
+              <h1>2027<br /><span>WORLD TOUR</span></h1>
+              <div className="hero-tour-facts" aria-label="Eight countries, eighteen cities, one man, one mic">
+                <span>Eight countries.</span>
+                <span>Eighteen cities.</span>
+                <span>One man.</span>
+                <span>One mic.</span>
+              </div>
+            </div>
             <div className="hero-bottomline reveal-item reveal-delay-2" data-reveal="up">
-              <p>Forever is bringing an unforgettable live experience to the stage. Pull up, laugh loud, and leave lighter.</p>
-              <a className="round-link" href="#shows" aria-label="Discover upcoming shows">
+              <p>The Social Experiment World Tour is coming next year. Pull up, laugh loud, and leave lighter.</p>
+              <a className="round-link" href="#shows" aria-label="Discover the 2027 world tour">
                 <ArrowDownRight size={24} strokeWidth={1.5} />
               </a>
             </div>
