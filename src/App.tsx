@@ -51,6 +51,17 @@ function HomePage() {
   }, []);
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const slideTimer = window.setInterval(() => {
+      setSlideIndex((currentIndex) => (currentIndex + 1) % tourSlides.length);
+    }, 9000);
+
+    return () => window.clearInterval(slideTimer);
+  }, []);
+
+  useEffect(() => {
     let frame = 0;
 
     const updateScrollMotion = () => {
@@ -121,6 +132,7 @@ function HomePage() {
 
       <main>
         <section className="hero-section" id="home">
+          <div className="hero-photo" role="img" aria-label="Forever performing on stage" style={{ backgroundImage: `url("${assetPath('IMG_0331 copy.jpeg')}")` }} />
           <div className="hero-wash" />
           <div className="hero-content page-width">
             <div className="hero-kicker reveal-item" data-reveal="fade"><span className="kicker-line" /> Stand-up comedian · host · storyteller</div>
@@ -177,7 +189,7 @@ function HomePage() {
                   className="tour-video"
                   src={`https://www.youtube-nocookie.com/embed/${slide.id}?autoplay=1&mute=1&loop=1&playlist=${slide.id}&controls=0&rel=0&playsinline=1&modestbranding=1`}
                   title={slide.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   tabIndex={-1}
                   onLoad={handleVideoLoad}
