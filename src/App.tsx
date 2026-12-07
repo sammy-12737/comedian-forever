@@ -128,7 +128,7 @@ function HomePage() {
               </a>
             </div>
           </div>
-          <div className="hero-side-note">The social experiment world tour <span>— 2026 / 2027</span></div>
+          <div className="hero-side-note">The social experiment world tour <span>— 2027</span></div>
           <div className="hero-number">01</div>
         </section>
 
@@ -160,10 +160,15 @@ function HomePage() {
           <div className="tour-photo" role="img" aria-label="Forever performing against a red stage backdrop" style={{ backgroundImage: `url("${assetPath('IMG_0330.jpeg')}")` }} />
           <div className="tour-overlay" />
           <div className="tour-content page-width">
-            <div className="tour-topline reveal-item" data-reveal="fade"><span>02</span><span>The Social Experiment World Tour</span></div>
+            <div className="tour-year-watermark" aria-hidden="true">2027</div>
+            <div className="tour-topline reveal-item" data-reveal="fade"><span>02</span><span>Next up · 2027</span></div>
             <div className="tour-copy reveal-item reveal-delay-1" data-reveal="up">
-              <p className="eyebrow light">No city. No date. Just anticipation.</p>
-              <h2>Something<br /><em>funny</em> is<br />coming.</h2>
+              <p className="eyebrow light">Get ready · coming next year</p>
+              <h2><span>THE SOCIAL</span><em>EXPERIMENT</em><span>WORLD TOUR</span></h2>
+              <div className="tour-announcement">
+                <span className="tour-year">2027</span>
+                <span className="tour-status"><strong>Coming next year</strong><small>Date to be announced</small></span>
+              </div>
               <a className="text-link light-link" href="#connect">Stay close <ArrowUpRight size={18} strokeWidth={1.8} /></a>
             </div>
             <div className="tour-stamp reveal-item reveal-delay-2" data-reveal="fade"><Mic2 size={15} /> LIVE COMEDY / LIVE ENERGY</div>

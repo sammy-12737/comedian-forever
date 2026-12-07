@@ -5,40 +5,44 @@
 - Redesign of comedianforever.com for "Comedian Forever" (FOREVER), a comedian's promotional site built with Vite + React.
 - Goal: promote upcoming live shows, grow social following, and present Forever's profile/portfolio; audience is comedy fans and potential bookers.
 - Reference site for look and feel: hilaryokello.com (tour-style, editorial presentation).
-- Deliberately omits show locations — dates/venues pending. Add locations only when the user provides them.
-- Now a two-page site: single-page-style homepage plus a dedicated About & Portfolio page at `/about` covering who Forever is, what he does, and a stage image gallery.
+- Deliberately omits show locations and exact dates — add only when the user provides them.
+- Two-page site: homepage plus About & Portfolio page at `/about`.
+- Current centerpiece: 2027 world tour announcement — "THE SOCIAL EXPERIMENT WORLD TOUR", coming next year, no date fixed yet.
 
 ## Brand personality & voice
 
 - High-energy, hype-driven comedy brand: "Catch FOREVER Live!", "unforgettable comedy experiences."
-- Voice is direct, exciting, second-person ("Get ready…", "hit the stage near you!").
-- About page extends this with a professional profile tone: comedian, host, and storyteller identity.
+- Voice is direct, exciting, second-person ("Get ready…", "Stay close").
+- Tour announcement copy: "Get ready · coming next year" eyebrow; "2027 — Coming next year, Date to be announced" status strip; honest anticipation framing, no fake dates.
 
 ## Visual design & UX direction
 
-- Editorial, image-led design inspired by hilaryokello.com: dark full-bleed photography, oversized display typography, tour-first flow.
-- Homepage structure: hero led by first uploaded performance photo; second photo as tour/upcoming-shows section background; audience/energy imagery as social proof.
-- Upcoming Shows copy (approved): "Up Coming Shows / Catch FOREVER Live! / Get ready for unforgettable comedy experiences…".
-- About/Portfolio page (`/about`): profile hero → "what he does" section → three service directions → staged image gallery using all four photos. Editorial responsive gallery layouts, entrance animations.
-- Logo ("Expertise Entertainments" asset) placed in the footer, not the header.
-- Footer social links: Instagram @forevercfr, Facebook "Comedian Forever", YouTube "Comedian Forever".
-- Apple-style motion layer (user-requested): scroll-linked depth/parallax on hero and tour imagery, smooth in-view section reveals, subtle hover movement; `prefers-reduced-motion` support covers both pages. Motion kept restrained to fit the editorial design.
-- Responsive throughout; mobile navigation menu and anchor-based section navigation; About page reachable from main nav.
+- Editorial, image-led design: dark full-bleed photography, oversized display typography, tour-first flow.
+- Homepage: hero with first performance photo + side note teasing the tour; tour section is a dedicated 2027 campaign band — giant translucent "2027" behind the photo, three-line stacked title ("THE SOCIAL / EXPERIMENT / WORLD TOUR") with "EXPERIMENT" in red italics, bordered date-TBA strip, "Stay close" link scrolling to socials.
+- Second photo as tour section background; audience/energy imagery as social proof.
+- About page (`/about`): profile hero → "what he does" → three service directions → image gallery using all four photos; editorial responsive layouts, entrance animations.
+- Logo ("Expertise Entertainments" asset) in the footer, not the header.
+- Footer socials: Instagram @forevercfr, Facebook "Comedian Forever", YouTube "Comedian Forever".
+- Apple-style motion layer: scroll-linked parallax on hero/tour imagery, in-view reveals, subtle hovers; `prefers-reduced-motion` support on both pages; restrained to fit editorial style.
+- Responsive throughout; mobile nav menu, anchor-based section nav, About in main nav. Long tour title scales down without clipping on mobile.
+- SEO/social metadata updated: tour mentioned in description; performance image replaces Bolt default social-preview references.
 
 ## Decisions, constraints & rationale
 
-- No locations anywhere on the site until dates/venues are confirmed.
-- Social handles verified from user input; footer links to these exact profiles.
-- Supplied photos are canonical imagery: photo 1 = hero, photo 2 = section background; all four used across the site, with the newest set featured in the About gallery.
-- Portfolio lives on a separate `/about` page rather than a homepage section, per user request.
-- Motion implemented via the existing stack (CSS/JS with Tailwind), no new animation libraries.
+- No dates or locations anywhere until confirmed; "Date to be announced" framing instead.
+- Social handles verified from user input.
+- Supplied photos are canonical: photo 1 = hero, photo 2 = tour background; all four used site-wide, newest set in About gallery.
+- Portfolio on separate `/about` page, per user request.
+- Tour title treated as the site's primary visual message; user asked for bold, visible, professional.
+- Motion via existing stack (CSS/JS + Tailwind), no new animation libraries.
 - Build passes type-check, lint, and production build.
+- Hosting handled outside Bolt: GitHub repo + Pages, custom domain, badge removal requires paid Bolt plan.
 
 ## Open questions & assumptions
 
-- Actual show dates and venues unknown — assume "coming soon"/anticipation framing until provided.
-- Two-page structure (home + `/about`); no other pages requested yet.
+- Show dates/venues unknown — anticipation framing until provided.
+- Two-page structure; no other pages requested.
 - Ticketing/booking links not yet available.
-- Logo asset identity ("Expertise Entertainments") assumed to be the official brand mark.
-- Exact Apple-motion styling (timing curves, parallax intensity) not yet reviewed by the user; expect tuning feedback.
-- About page copy ("what he does" claims: comedian, host, storyteller) inferred from user request; confirm accuracy if user provides bio details.
+- Logo identity ("Expertise Entertainments") assumed to be official brand mark.
+- Exact Apple-motion styling (curves, parallax intensity) not yet user-reviewed; expect tuning.
+- About page copy (comedian, host, storyteller) inferred; confirm against bio details when provided.
