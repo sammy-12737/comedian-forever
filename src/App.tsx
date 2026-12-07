@@ -21,8 +21,14 @@ const socialLinks = [
   { label: 'YouTube', handle: 'Comedian Forever', href: 'https://www.youtube.com/results?search_query=Comedian+Forever', icon: Youtube },
 ];
 
+const tourSlides = [
+  { id: 'ypWP17ix-Ok', label: 'Forever Stereotype', title: 'Forever stand-up comedy teaser — Forever Stereotype' },
+  { id: '9sKkWlzgyyM', label: 'Forever Funny with Forever', title: 'Forever stand-up comedy teaser — Forever Funny with Forever' },
+];
+
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
   const tourRef = useRef<HTMLElement>(null);
 
@@ -163,16 +169,20 @@ function HomePage() {
         </section>
 
         <section className="tour-feature" ref={tourRef}>
-          <div className="tour-video-wrap" aria-hidden="true">
-            <iframe
-              className="tour-video"
-              src="https://www.youtube-nocookie.com/embed/ypWP17ix-Ok?autoplay=1&mute=1&loop=1&playlist=ypWP17ix-Ok&controls=0&rel=0&playsinline=1&modestbranding=1"
-              title="Forever stand-up comedy teaser"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              tabIndex={-1}
-              onLoad={handleVideoLoad}
-            />
+          <div className="tour-videos" aria-hidden="true">
+            {tourSlides.map((slide, index) => (
+              <div className={index === slideIndex ? 'tour-video-wrap is-active' : 'tour-video-wrap'} key={slide.id}>
+                <iframe
+                  className="tour-video"
+                  src={`https://www.youtube-nocookie.com/embed/${slide.id}?autoplay=1&mute=1&loop=1&playlist=${slide.id}&controls=0&rel=0&playsinline=1&modestbranding=1`}
+                  title={slide.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  tabIndex={-1}
+                  onLoad={handleVideoLoad}
+                />
+              </div>
+            ))}
           </div>
           <div className="tour-photo" role="img" aria-label="Forever performing against a red stage backdrop" style={{ backgroundImage: `url("${assetPath('IMG_0330.jpeg')}")` }} />
           <div className="tour-overlay" />
@@ -188,7 +198,21 @@ function HomePage() {
               </div>
               <NotifySignup />
             </div>
-            <div className="tour-stamp reveal-item reveal-delay-2" data-reveal="fade"><Mic2 size={15} /> LIVE COMEDY / LIVE ENERGY</div>
+            <div className="tour-bottomline reveal-item reveal-delay-2" data-reveal="fade">
+              <div className="tour-slide-nav" role="group" aria-label="Teaser clips">
+                {tourSlides.map((slide, index) => (
+                  <button
+                    className={index === slideIndex ? 'tour-slide-dot is-active' : 'tour-slide-dot'}
+                    type="button"
+                    key={slide.id}
+                    aria-label={`Show teaser clip ${index + 1} of ${tourSlides.length}: ${slide.label}`}
+                    aria-pressed={index === slideIndex}
+                    onClick={() => setSlideIndex(index)}
+                  />
+                ))}
+              </div>
+              <div className="tour-stamp"><Mic2 size={15} /> LIVE COMEDY / LIVE ENERGY</div>
+            </div>
           </div>
         </section>
 
