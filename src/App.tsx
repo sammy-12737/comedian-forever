@@ -83,7 +83,7 @@ function HomePage() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const handleVideoPlaying = (event: React.SyntheticEvent<HTMLVideoElement>) => {
+  const handleVideoLoad = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
     event.currentTarget.classList.add('is-playing');
     event.currentTarget.closest('.tour-feature')?.classList.add('is-video-ready');
   };
@@ -163,19 +163,17 @@ function HomePage() {
         </section>
 
         <section className="tour-feature" ref={tourRef}>
-          <video
-            className="tour-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={assetPath('IMG_0330.jpeg')}
-            aria-hidden="true"
-            onPlaying={handleVideoPlaying}
-          >
-            <source src={assetPath('tour-teaser.mp4')} type="video/mp4" />
-          </video>
+          <div className="tour-video-wrap" aria-hidden="true">
+            <iframe
+              className="tour-video"
+              src="https://www.youtube-nocookie.com/embed/ypWP17ix-Ok?autoplay=1&mute=1&loop=1&playlist=ypWP17ix-Ok&controls=0&rel=0&playsinline=1&modestbranding=1"
+              title="Forever stand-up comedy teaser"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              tabIndex={-1}
+              onLoad={handleVideoLoad}
+            />
+          </div>
           <div className="tour-photo" role="img" aria-label="Forever performing against a red stage backdrop" style={{ backgroundImage: `url("${assetPath('IMG_0330.jpeg')}")` }} />
           <div className="tour-overlay" />
           <div className="tour-content page-width">

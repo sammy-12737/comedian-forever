@@ -109,7 +109,8 @@ h1 em { color: var(--red); font-style: italic; }
 .coming-soon-card > a:hover { background: var(--red); border-color: var(--red); color: #fff; }
 
 .tour-feature { --tour-scale: 1.08; --tour-y: 18px; background: #1d1b1b; color: #fff8ee; min-height: 710px; overflow: hidden; position: relative; }
-.tour-video { inset: 0; object-fit: cover; opacity: 0; position: absolute; width: 100%; height: 100%; transition: opacity 1.2s ease; }
+.tour-video-wrap { inset: 0; overflow: hidden; pointer-events: none; position: absolute; }
+.tour-video { height: 100%; left: 50%; min-height: 100%; min-width: 177.78vh; object-fit: cover; opacity: 0; position: absolute; top: 50%; transform: translate(-50%, -50%); transition: opacity 1.2s ease; width: 100%; }
 .tour-video.is-playing { opacity: 1; }
 .tour-feature.is-video-ready .tour-photo { opacity: .25; }
 .tour-photo { background-image: url('/IMG_0330.jpeg'); background-position: center 36%; background-size: cover; inset: -3%; opacity: .7; position: absolute; transform: translate3d(0, var(--tour-y), 0) scale(var(--tour-scale)); transform-origin: center center; transition: opacity 1.2s ease; will-change: transform; }
@@ -261,7 +262,8 @@ h1 em { color: var(--red); font-style: italic; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-reveal], .about-reveal { opacity: 1; transform: none; transition: none; animation: none; }
-  .hero-photo, .tour-photo, .tour-video, .gallery-card img, .about-hero-image, .portfolio-image img { transform: none; transition: none; }
+  .hero-photo, .tour-photo, .gallery-card img, .about-hero-image, .portfolio-image img { transform: none; transition: none; }
+  .tour-video { opacity: .25; }
 }
 
 @media (max-width: 800px) {
