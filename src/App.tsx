@@ -30,7 +30,6 @@ const tourSlides = [
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
-  const heroRef = useRef<HTMLElement>(null);
   const tourRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -57,14 +56,7 @@ function HomePage() {
     const updateScrollMotion = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const hero = heroRef.current;
         const tour = tourRef.current;
-
-        if (hero) {
-          const heroProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(hero.offsetHeight, 1)));
-          hero.style.setProperty('--hero-scale', (1 + heroProgress * 0.06).toFixed(3));
-          hero.style.setProperty('--hero-y', `${(heroProgress * 24).toFixed(1)}px`);
-        }
 
         if (tour) {
           const tourProgress = Math.min(
@@ -128,8 +120,7 @@ function HomePage() {
       </header>
 
       <main>
-        <section className="hero-section" id="home" ref={heroRef}>
-          <div className="hero-photo" role="img" aria-label="Forever performing on stage" style={{ backgroundImage: `url("${assetPath('IMG_0367.png')}")` }} />
+        <section className="hero-section" id="home">
           <div className="hero-wash" />
           <div className="hero-content page-width">
             <div className="hero-kicker reveal-item" data-reveal="fade"><span className="kicker-line" /> Stand-up comedian · host · storyteller</div>
