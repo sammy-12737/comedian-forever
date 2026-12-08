@@ -146,6 +146,9 @@ function HomePage() {
                 <span>One mic.</span>
               </div>
             </div>
+            <div className="hero-notify reveal-item reveal-delay-2" data-reveal="up">
+              <NotifySignup />
+            </div>
             <div className="hero-bottomline reveal-item reveal-delay-2" data-reveal="up">
               <p>The Social Experiment World Tour is coming next year. Pull up, laugh loud, and leave lighter.</p>
               <a className="round-link" href="#shows" aria-label="Discover the 2027 world tour">
@@ -213,7 +216,6 @@ function HomePage() {
                 <strong>FOREVER IS COMING TO YOUR CITY!</strong>
                 <span><b>08</b> countries <i /> <b>18</b> cities <i /> <b>01</b> man · <b>01</b> mic</span>
               </div>
-              <NotifySignup />
             </div>
             <div className="tour-bottomline reveal-item reveal-delay-2" data-reveal="fade">
               <div className="tour-slide-nav" role="group" aria-label="Teaser clips">
